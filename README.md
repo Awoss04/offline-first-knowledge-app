@@ -1,47 +1,47 @@
 # Offline-First Knowledge App
 
-> DSGVO-konforme, autarke Single-Page Web-Applikation mit Zero-CDN-Footprint und integrierter Build-Inlining-Engine.  
-> Entwickelt nach Security-by-Design und WCAG AA Standards.
+> 🇩🇪 [Deutsche Version](README.de.md)
 
----
+A GDPR-compliant, self-contained single-page web application with zero external CDN dependencies, an inline Node.js build pipeline, and hardened Apache configuration.
 
-## Architektur & Kernprinzipien
+## Problem
 
-Moderne Webanwendungen leiden haeufig unter aufgeblaehten Abhaengigkeiten, externen CDN-Leaks (wie unerlaubtem Nachladen von Google Fonts) und komplexer Server-Infrastruktur. Diese Anwendung zeigt eine Alternative:
+Many small knowledge portals and learning tools pull in external fonts, scripts, or analytics CDNs—creating unnecessary GDPR/privacy exposure, breaking offline usage, and requiring complex build or server stacks.
 
-- **100% Offline-First:** Alle Komponenten (Logik, Styles, Vektor-Icons und Daten) werden ueber eine Node.js-Build-Pipeline in ein **einziges, portables HTML-Dokument** kompaktiert.
-- **Zero Third-Party Leaks:** Keine externen Font-, Script- oder Style-CDNs. Vollstaendig DSGVO-konform ohne Notwendigkeit fuer Cookie-Consent-Banner.
-- **Sicherheit & Härtung:** Produktionsreife Apache-Konfiguration (`deploy/.htaccess`) mit strikten Security-Headern (`nosniff`, `SAMEORIGIN`, `strict-origin-when-cross-origin`, Gzip-Kompression).
-- **Barrierefreiheit:** Semantische HTML5-Struktur mit WCAG 2.1 AA konformen Kontrastverhaeltnissen und nativer Tastaturnavigation.
-- **Client-Side Persistence:** Vollstaendige Speicherung des Lern- bzw. Lesefortschritts im `localStorage` des Browsers.
+## Solution
 
----
+This architecture compiles all application code, styles, vector icons, and structured JSON data into **one portable HTML file** that runs offline directly in the browser or on any static web host:
 
-## Projektstruktur
+- **100% Offline-First:** Node.js build script (`tools/build.mjs`) inlines JS, CSS, SVG icons, and JSON data into a single HTML output.
+- **Zero Third-Party Requests:** No external fonts, CDNs, or tracking scripts—no cookie banner required.
+- **Apache Security Hardening:** Includes `deploy/.htaccess` with strict security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, and compression).
+- **Accessibility & Persistence:** Semantic HTML5, WCAG 2.1 AA contrast ratios, keyboard navigation, and client-side `localStorage` state.
 
-```
-offline-first-knowledge-app/
-├── src/                  # Quellkomponenten (app.js, icons.js, index.template.html)
-├── tools/                # Build- & Inlining-Engine (build.mjs)
-├── data/                 # Strukturierte Knowledge-Datensaetze (JSON)
-├── deploy/               # Produktionsreife Serverkonfiguration (.htaccess)
-└── README.md
-```
-
----
-
-## Build & Lokale Vorschau
+## Quickstart
 
 ```bash
-# Node.js Build-Inliner ausfuehren
+# 1. Clone the repository
+git clone https://github.com/Awoss04/offline-first-knowledge-app.git
+cd offline-first-knowledge-app
+
+# 2. Build the self-contained single HTML file
 node tools/build.mjs
 
-# Die generierte Einzeldatei oeffnen
+# 3. Open the generated output locally
 open dist/index.html
 ```
 
----
+## Project Structure
 
-## Lizenz
+```text
+offline-first-knowledge-app/
+├── src/        # Source components (app.js, icons.js, index.template.html)
+├── tools/      # Build & inlining engine (build.mjs)
+├── data/       # Structured knowledge datasets (JSON)
+├── deploy/     # Static hosting configuration (.htaccess)
+└── README.md
+```
 
-MIT License – Frei verwendbar als Architekturvorlage fuer datenschutzkonforme Unternehmens- und Wissensportale.
+## License
+
+[MIT License](LICENSE) — Copyright (c) 2026 Artur Walz
